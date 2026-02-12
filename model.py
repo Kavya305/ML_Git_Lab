@@ -1,6 +1,7 @@
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
 data = pd.read_csv("dataset.csv")
 
@@ -14,3 +15,7 @@ model = LinearRegression()
 model.fit(X_train, y_train)
 
 print("Model trained successfully")
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
